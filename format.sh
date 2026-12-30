@@ -34,6 +34,12 @@ append_if_exists() {
   fi
 }
 
+version() {
+  # print "<tool>: <version>" using the first version-like token it reports
+  printf "\e[36m%-14s\e[0m %s\n" "$1:" \
+    "$("$1" --version 2>&1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)"
+}
+
 shell_root=$(append_if_exists "scripts")
 cpp_root=$(append_if_exists "src")
 python_root=$(append_if_exists "src")
@@ -45,6 +51,11 @@ printf "Shell scripts root: %s\n" "$shell_root"
 printf "C++ code root: %s\n" "$cpp_root"
 printf "Python code root: %s\n" "$python_root"
 printf "Latex code root: %s\n" "$latex_root"
+line
+version shfmt
+version clang-format
+version black
+version latexindent
 line
 
 # Count files
