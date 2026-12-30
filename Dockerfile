@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 SHELL ["/bin/bash", "-c", "-o", "pipefail"]
 
@@ -15,9 +15,10 @@ RUN apt-get update -y && \
   && rm -rf /var/lib/apt/lists/*
 
 # Copy custom scripts into /usr/local/bin
-RUN wget --progress=dot:mega -O /usr/local/bin/latexindent \
+RUN ARCH="$(uname -m | sed 's/aarch64/-arm64/;s/x86_64//')" && \
+  wget --progress=dot:mega -O /usr/local/bin/latexindent \
   --no-check-certificate \
-  https://github.com/cmhughes/latexindent.pl/releases/download/V3.24.7/latexindent-linux && \
+  "https://github.com/cmhughes/latexindent.pl/releases/download/V4.0.3/latexindent-linux${ARCH}" && \
   chmod +x /usr/local/bin/latexindent
 
 # Copy configs folder into /etc
